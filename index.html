@@ -18,16 +18,40 @@
     background:var(--bg); color:var(--text);
     display:flex; flex-direction:column; align-items:center;
   }
-  header{width:100%; max-width:760px; padding:30px 20px 10px; text-align:center;}
-  header .avatar{
-    width:64px;height:64px;border-radius:50%;margin:0 auto 12px;
-    background:linear-gradient(135deg,var(--accent),#7c3aed);
-    display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#fff;
+  header{width:100%; max-width:760px; padding:26px 20px 6px; text-align:center;}
+
+  /* ---------- AVATAR ---------- */
+  .avatar-stage{
+    width:150px; height:150px; margin:0 auto 10px; position:relative;
+    transform-origin:50% 100%;
+    animation:breathe 4.5s ease-in-out infinite;
   }
-  header h1{margin:0;font-size:22px;letter-spacing:.2px}
+  @keyframes breathe{
+    0%,100%{transform:translateY(0) scale(1)}
+    50%{transform:translateY(-2px) scale(1.012)}
+  }
+  .avatar-stage svg{width:100%; height:100%; display:block; overflow:visible}
+  /* powieki - skala Y robi mrugniecie */
+  .lid{transform-origin:center; transform:scaleY(0.05); transition:transform .07s ease}
+  .avatar-stage.blink .lid{transform:scaleY(1)}
+  /* usta wg stanu */
+  #mouth{transition:d .18s ease, transform .18s ease}
+  /* stan: mysli - kropki nad glowa */
+  .think-dots{opacity:0; transition:opacity .2s}
+  .avatar-stage[data-state="thinking"] .think-dots{opacity:1}
+  .avatar-stage[data-state="thinking"] .think-dots circle{animation:thinkpulse 1.2s ease-in-out infinite}
+  .think-dots circle:nth-child(2){animation-delay:.2s!important}
+  .think-dots circle:nth-child(3){animation-delay:.4s!important}
+  @keyframes thinkpulse{0%,100%{opacity:.25}50%{opacity:1}}
+  /* stan: odpowiada - lekki bounce */
+  .avatar-stage[data-state="speaking"]{animation:bounce .5s ease}
+  @keyframes bounce{0%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+
+  header h1{margin:2px 0 0;font-size:22px;letter-spacing:.2px}
   header p{margin:4px 0 0;color:var(--muted);font-size:14px}
+
   main{width:100%; max-width:760px; flex:1; display:flex; flex-direction:column; padding:0 16px 10px; min-height:0;}
-  #chat{flex:1; overflow-y:auto; padding:16px 4px; display:flex; flex-direction:column; gap:12px;}
+  #chat{flex:1; overflow-y:auto; padding:14px 4px; display:flex; flex-direction:column; gap:12px;}
   .msg{max-width:82%; padding:11px 14px; border-radius:16px; line-height:1.5; font-size:15px; white-space:pre-wrap; word-wrap:break-word}
   .msg.bot{background:var(--bot); border:1px solid var(--line); align-self:flex-start; border-bottom-left-radius:5px}
   .msg.me{background:var(--me); color:#fff; align-self:flex-end; border-bottom-right-radius:5px}
@@ -39,14 +63,64 @@
   button{background:var(--accent2); color:#fff; border:none; border-radius:12px; padding:0 20px; font-size:15px; font-weight:600; cursor:pointer;}
   button:hover{filter:brightness(1.1)}
   button:disabled{opacity:.5; cursor:default}
-  footer{width:100%; max-width:760px; display:flex; justify-content:center; gap:18px; padding:10px 16px 20px; color:var(--muted); font-size:13px;}
+  footer{width:100%; max-width:760px; display:flex; justify-content:center; gap:18px; padding:8px 16px 18px; color:var(--muted); font-size:13px;}
   footer a{color:var(--muted); text-decoration:none}
   footer a:hover{color:var(--accent)}
+
+  @media (prefers-reduced-motion: reduce){
+    .avatar-stage, .avatar-stage[data-state="speaking"]{animation:none}
+    .think-dots circle{animation:none!important}
+  }
 </style>
 </head>
 <body>
   <header>
-    <div class="avatar">WM</div>
+    <!-- ===== AVATAR (placeholder SVG; podmien na wygenerowana postac zachowujac warstwy #eyeL/#eyeR/#pupilL/#pupilR) ===== -->
+    <div class="avatar-stage" id="avatar" data-state="idle" aria-hidden="true">
+      <svg viewBox="0 0 150 150">
+        <defs>
+          <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3b4b66"/><stop offset="1" stop-color="#2a3650"/>
+          </linearGradient>
+          <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e9d2c0"/><stop offset="1" stop-color="#d8bda8"/>
+          </linearGradient>
+        </defs>
+        <!-- myśli: kropki -->
+        <g class="think-dots">
+          <circle cx="112" cy="26" r="3.2" fill="#58a6ff"/>
+          <circle cx="123" cy="20" r="3.8" fill="#58a6ff"/>
+          <circle cx="135" cy="13" r="4.4" fill="#58a6ff"/>
+        </g>
+        <!-- ramiona / popiersie -->
+        <path d="M30 150 Q35 112 75 108 Q115 112 120 150 Z" fill="#2b3550"/>
+        <path d="M62 112 h26 v12 q-13 8 -26 0 Z" fill="url(#skin)"/>
+        <!-- włosy tył -->
+        <path d="M38 78 Q36 34 75 32 Q114 34 112 78 Q112 96 100 100 L50 100 Q38 96 38 78 Z" fill="url(#hair)"/>
+        <!-- twarz -->
+        <ellipse cx="75" cy="74" rx="33" ry="36" fill="url(#skin)"/>
+        <!-- grzywka -->
+        <path d="M42 66 Q44 36 75 34 Q106 36 108 66 Q96 50 75 50 Q54 50 42 66 Z" fill="url(#hair)"/>
+        <!-- oczy (białka) -->
+        <g id="eyeL"><ellipse cx="62" cy="76" rx="8" ry="9" fill="#fbfcff"/>
+          <circle id="pupilL" cx="62" cy="76" r="4.6" fill="#2b3550"/>
+          <rect class="lid" x="53" y="66" width="18" height="20" rx="9" fill="url(#skin)"/>
+        </g>
+        <g id="eyeR"><ellipse cx="88" cy="76" rx="8" ry="9" fill="#fbfcff"/>
+          <circle id="pupilR" cx="88" cy="76" r="4.6" fill="#2b3550"/>
+          <rect class="lid" x="79" y="66" width="18" height="20" rx="9" fill="url(#skin)"/>
+        </g>
+        <!-- brwi -->
+        <rect x="55" y="63" width="14" height="2.6" rx="1.3" fill="#2a3650"/>
+        <rect x="81" y="63" width="14" height="2.6" rx="1.3" fill="#2a3650"/>
+        <!-- usta (spokojny uśmiech) -->
+        <path id="mouth" d="M66 92 Q75 99 84 92" stroke="#9c6b5a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <!-- rumieńce -->
+        <ellipse cx="55" cy="86" rx="4.5" ry="2.6" fill="#e7a98f" opacity=".5"/>
+        <ellipse cx="95" cy="86" rx="4.5" ry="2.6" fill="#e7a98f" opacity=".5"/>
+      </svg>
+    </div>
+
     <h1>Wiktor Makowski</h1>
     <p>AI · Automation · DevOps — porozmawiaj z moim asystentem</p>
   </header>
@@ -68,37 +142,67 @@
   </footer>
 
 <script>
-  // Adres backendu mojeai (FastAPI). Lokalnie: http://localhost:8000
-  // Gdy wystawisz backend publicznie (np. przez Tailscale/domene) - zmien tutaj.
-  const API_BASE = "http://localhost:8000";
+  // ======= BACKEND =======
+  const API_BASE = "http://localhost:8000";   // adres backendu mojeai; zmien gdy wystawisz publicznie
 
+  // ======= AVATAR: oczy za kursorem + mruganie =======
+  const avatar = document.getElementById('avatar');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pupils = [
+    {el:document.getElementById('pupilL'), cx:62, cy:76},
+    {el:document.getElementById('pupilR'), cx:88, cy:76},
+  ];
+  const MAXR = 2.6; // zasieg ruchu zrenicy
+  function svgPoint(evt){
+    const svg = avatar.querySelector('svg');
+    const r = svg.getBoundingClientRect();
+    return { x:(evt.clientX-r.left)/r.width*150, y:(evt.clientY-r.top)/r.height*150 };
+  }
+  window.addEventListener('mousemove', (e)=>{
+    const p = svgPoint(e);
+    for(const pu of pupils){
+      const dx=p.x-pu.cx, dy=p.y-pu.cy, a=Math.atan2(dy,dx), d=Math.min(MAXR, Math.hypot(dx,dy)/8);
+      pu.el.setAttribute('transform', `translate(${Math.cos(a)*d},${Math.sin(a)*d})`);
+    }
+  });
+  // auto-mruganie w losowych odstepach
+  function blink(){
+    avatar.classList.add('blink');
+    setTimeout(()=>avatar.classList.remove('blink'), 110);
+    setTimeout(blink, 2500 + Math.random()*3500);
+  }
+  if(!reduce) setTimeout(blink, 1200);
+
+  function setState(s){ avatar.dataset.state = s; }
+
+  // ======= CZAT =======
   const chat = document.getElementById('chat');
   const form = document.getElementById('form');
   const input = document.getElementById('input');
   const send = document.getElementById('send');
 
   function add(text, cls){
-    const d = document.createElement('div');
-    d.className = 'msg ' + cls; d.textContent = text;
-    chat.appendChild(d); chat.scrollTop = chat.scrollHeight; return d;
+    const d=document.createElement('div'); d.className='msg '+cls; d.textContent=text;
+    chat.appendChild(d); chat.scrollTop=chat.scrollHeight; return d;
   }
-  input.addEventListener('input', () => { input.style.height='auto'; input.style.height=Math.min(input.scrollHeight,120)+'px'; });
-  input.addEventListener('keydown', e => { if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); form.requestSubmit(); } });
+  input.addEventListener('input', ()=>{ input.style.height='auto'; input.style.height=Math.min(input.scrollHeight,120)+'px'; });
+  input.addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); form.requestSubmit(); } });
 
-  form.addEventListener('submit', async (e) => {
+  form.addEventListener('submit', async (e)=>{
     e.preventDefault();
-    const text = input.value.trim(); if(!text) return;
+    const text=input.value.trim(); if(!text) return;
     add(text,'me'); input.value=''; input.style.height='auto'; send.disabled=true;
-    const typing = add('pisze…','bot typing');
+    const typing=add('pisze…','bot typing');
+    setState('thinking');                       // <- awatar myśli podczas odpowiedzi
     try{
-      const r = await fetch(API_BASE + '/chat', {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({message:text, model:'qwen'})
-      });
-      const data = await r.json(); typing.remove(); add(data.reply,'bot');
+      const r=await fetch(API_BASE+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({message:text, model:'qwen'})});
+      const data=await r.json(); typing.remove(); add(data.reply,'bot');
+      setState('speaking');                     // <- krótka reakcja po odpowiedzi
+      setTimeout(()=>setState('idle'), 700);
     }catch(err){
-      typing.remove();
-      add('[nie mogę połączyć się z asystentem — sprawdź, czy backend mojeai działa]','bot');
+      typing.remove(); add('[nie mogę połączyć się z asystentem — sprawdź, czy backend mojeai działa]','bot');
+      setState('idle');
     }finally{ send.disabled=false; input.focus(); }
   });
 </script>
