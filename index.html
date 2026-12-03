@@ -1,64 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Wiktor Makowski — AI, Automation & DevOps</title>
 <meta name="description" content="Wiktor Makowski — AI, automatyzacja i DevOps. Porozmawiaj z moim asystentem AI.">
 <style>
   :root{
-    --bg:#0d1117; --panel:#161b22; --panel2:#1c222c;
-    --text:#e8eaf0; --muted:#8b949e; --line:#30363d;
-    --accent:#58a6ff; --accent2:#1f6feb; --bot:#161b22; --me:#1f6feb;
+    --accent:#58a6ff; --accent2:#1f6feb;
+    --slate:#2b3442; --slate-2:#222a36; --hair:#3f5d8a; --hair-2:#32496e;
+    --skin:#e9c9ad; --skin-2:#d7b093;
+    --bg-1:#0d1117; --bg-2:#161b22; --panel2:#1c222c;
+    --text:#c9d1d9; --muted:#8b949e; --line:#30363d; --bot:#161b22;
+    --box-w:300px; --box-h:400px;
+    --eyeL-x:112px; --eyeL-y:150px; --eyeR-x:188px; --eyeR-y:150px;
+    --eye-w:40px; --eye-h:26px; --pupil:17px; --pupil-reach:7px; --parallax:9px;
   }
   *{box-sizing:border-box}
   html,body{height:100%}
-  body{margin:0; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    background:var(--bg); color:var(--text); height:100vh; overflow:hidden;}
+  body{margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--text);
+    background:linear-gradient(160deg,var(--bg-2),var(--bg-1)); height:100vh; overflow:hidden;}
 
-  .layout{height:100vh; display:grid; grid-template-columns:34% 1fr;}
+  .layout{height:100vh; display:grid; grid-template-columns:34% 1fr}
+
   /* ---------- KOLUMNA AWATARA (1/3) ---------- */
-  .avatar-col{position:relative; border-right:1px solid var(--line);
-    display:flex; align-items:flex-end; justify-content:center; overflow:hidden;
-    background:radial-gradient(120% 80% at 50% 10%, #141b26 0%, var(--bg) 70%);}
-  .figure{width:min(100%,380px); height:92%; align-self:flex-end;
-    transform-origin:50% 100%; animation:sway 6s ease-in-out infinite;}
-  .figure svg{width:100%; height:100%; display:block; overflow:visible}
-  /* delikatne bujanie całej postaci */
-  @keyframes sway{0%,100%{transform:rotate(-1.1deg) translateY(0)}50%{transform:rotate(1.1deg) translateY(-3px)}}
-  /* oddech: klatka piersiowa + ramiona unoszą się */
-  #chest{transform-box:fill-box; transform-origin:50% 100%; animation:breathe 4.2s ease-in-out infinite}
-  @keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,1.03)}}
-  /* ręce lekko się kołyszą przy oddechu */
-  .arm{transform-box:fill-box; animation:armswing 4.2s ease-in-out infinite}
-  #armL{transform-origin:72% 2%}
-  #armR{transform-origin:28% 2%}
-  @keyframes armswing{0%,100%{transform:rotate(0deg)}50%{transform:rotate(2.2deg)}}
-  #armR.arm{animation-name:armswingR}
-  @keyframes armswingR{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-2.2deg)}}
-  /* mruganie */
-  .lid{transform-box:fill-box; transform-origin:center; transform:scaleY(0.04); transition:transform .07s ease}
-  .figure.blink .lid{transform:scaleY(1)}
-  /* myśli: kropki */
-  .think-dots{opacity:0; transition:opacity .2s}
-  .figure[data-state="thinking"] .think-dots{opacity:1}
-  .figure[data-state="thinking"] .think-dots circle{animation:thinkpulse 1.2s ease-in-out infinite}
-  .think-dots circle:nth-child(2){animation-delay:.2s}
-  .think-dots circle:nth-child(3){animation-delay:.4s}
-  @keyframes thinkpulse{0%,100%{opacity:.25}50%{opacity:1}}
-  /* odpowiada: skinięcie */
-  .figure[data-state="speaking"] #headGrp{animation:nod .6s ease}
-  @keyframes nod{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(3px) rotate(-1.5deg)}}
-  #headGrp{transform-box:fill-box; transform-origin:50% 100%}
+  .avatar-col{position:relative; border-right:1px solid var(--line); overflow:hidden;
+    display:flex; align-items:flex-end; justify-content:center;
+    background:radial-gradient(1000px 500px at 50% -10%, #1b2638 0%, transparent 60%);}
+  .avatar{position:relative; width:var(--box-w); height:var(--box-h); margin-bottom:6%;
+    filter:drop-shadow(0 24px 40px rgba(0,0,0,.45));}
+  .breathe{width:100%; height:100%; animation:breathe 4.6s ease-in-out infinite; transform-origin:50% 100%}
+  @keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.012)}}
+  .art{position:absolute; inset:0; transition:transform .25s ease-out}
+  .art svg,.art img{display:block; width:100%; height:100%}
+
+  /* oczy — nakładka nad grafiką */
+  .eye{position:absolute; width:var(--eye-w); height:var(--eye-h);
+    margin-left:calc(var(--eye-w)/-2); margin-top:calc(var(--eye-h)/-2);
+    background:radial-gradient(ellipse at 50% 40%, #fff 0%, #eef2f6 70%, #dbe2ea 100%);
+    border-radius:50%; overflow:hidden;
+    box-shadow:inset 0 2px 4px rgba(60,80,110,.35), inset 0 -1px 2px rgba(0,0,0,.08);}
+  .eye.l{left:var(--eyeL-x); top:var(--eyeL-y)}
+  .eye.r{left:var(--eyeR-x); top:var(--eyeR-y)}
+  .pupil{position:absolute; left:50%; top:50%; width:var(--pupil); height:var(--pupil);
+    margin-left:calc(var(--pupil)/-2); margin-top:calc(var(--pupil)/-2); border-radius:50%;
+    background:radial-gradient(circle at 36% 32%, #fff 0 10%, transparent 11%),
+      radial-gradient(circle at 50% 50%, #1b2430 0 34%, var(--accent) 35% 72%, #2e4a74 73% 100%);
+    transition:transform .08s linear;}
+  .lid{position:absolute; left:-10%; top:0; width:120%; height:120%;
+    background:linear-gradient(var(--skin),var(--skin-2)); transform:translateY(-102%); border-radius:0 0 50% 50%;}
+  .avatar.blink .lid{transform:translateY(0); transition:transform .09s ease-in}
+
+  /* stan: myśli — kropki nad głową */
+  .think-dots{position:absolute; top:46px; right:30px; display:flex; gap:7px; opacity:0; transition:opacity .2s}
+  .think-dots span{width:9px; height:9px; border-radius:50%; background:var(--accent)}
+  .avatar[data-state="thinking"] .think-dots{opacity:1}
+  .avatar[data-state="thinking"] .think-dots span{animation:thinkpulse 1.2s ease-in-out infinite}
+  .think-dots span:nth-child(2){animation-delay:.2s}
+  .think-dots span:nth-child(3){animation-delay:.4s}
+  @keyframes thinkpulse{0%,100%{opacity:.25; transform:translateY(0)}50%{opacity:1; transform:translateY(-3px)}}
+  /* stan: odpowiada — skinięcie */
+  .avatar.speaking{animation:nod .6s ease}
+  @keyframes nod{0%,100%{transform:translateY(0)}40%{transform:translateY(5px)}}
 
   /* ---------- KOLUMNA CZATU (2/3) ---------- */
-  .chat-col{display:flex; flex-direction:column; min-width:0; padding:18px 18px 12px;}
+  .chat-col{display:flex; flex-direction:column; min-width:0; padding:18px 18px 12px}
   .chat-col h1{margin:0; font-size:20px}
+  .chat-col h1 span{color:var(--accent)}
   .chat-col .sub{margin:3px 0 10px; color:var(--muted); font-size:13px}
-  #chat{flex:1; overflow-y:auto; padding:10px 2px; display:flex; flex-direction:column; gap:12px;}
+  #chat{flex:1; overflow-y:auto; padding:10px 2px; display:flex; flex-direction:column; gap:12px}
   .msg{max-width:78%; padding:11px 14px; border-radius:16px; line-height:1.5; font-size:15px; white-space:pre-wrap; word-wrap:break-word}
   .msg.bot{background:var(--bot); border:1px solid var(--line); align-self:flex-start; border-bottom-left-radius:5px}
-  .msg.me{background:var(--me); color:#fff; align-self:flex-end; border-bottom-right-radius:5px}
+  .msg.me{background:var(--accent2); color:#fff; align-self:flex-end; border-bottom-right-radius:5px}
   .msg.typing{color:var(--muted); font-style:italic}
   form{display:flex; gap:8px; padding-top:12px; border-top:1px solid var(--line)}
   #input{flex:1; resize:none; background:var(--panel2); color:var(--text); border:1px solid var(--line);
@@ -71,79 +84,57 @@
   .links a{color:var(--muted); text-decoration:none}
   .links a:hover{color:var(--accent)}
 
-  /* mobile: awatar na górze, mniejszy; czat pod spodem */
   @media (max-width:720px){
     body{overflow:auto}
     .layout{grid-template-columns:1fr; height:auto; min-height:100vh}
-    .avatar-col{height:34vh; border-right:none; border-bottom:1px solid var(--line)}
-    .chat-col{height:66vh}
+    .avatar-col{height:40vh; border-right:none; border-bottom:1px solid var(--line)}
+    .avatar{transform:scale(.8)}
   }
-  @media (prefers-reduced-motion: reduce){
-    .figure,#chest,.arm{animation:none}
-    .think-dots circle{animation:none}
+  @media (prefers-reduced-motion:reduce){
+    .breathe{animation:none}.pupil{transition:none}.avatar.speaking{animation:none}
+    .think-dots span{animation:none}
   }
 </style>
 </head>
 <body>
 <div class="layout">
 
-  <!-- ============ AWATAR (1/3) — placeholder; podmien grafike zachowujac #pupilL/#pupilR/#eyeL/#eyeR/#chest/#armL/#armR ============ -->
+  <!-- ===== AWATAR (1/3) — placeholder; podmien na PNG wg instrukcji na dole ===== -->
   <aside class="avatar-col">
-    <div class="figure" id="avatar" data-state="idle" aria-hidden="true">
-      <svg viewBox="0 0 220 360" preserveAspectRatio="xMidYMax meet">
-        <defs>
-          <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4b66"/><stop offset="1" stop-color="#2a3650"/></linearGradient>
-          <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ead3c1"/><stop offset="1" stop-color="#d8bda8"/></linearGradient>
-          <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#28415f"/><stop offset="1" stop-color="#1d2f45"/></linearGradient>
-        </defs>
-
-        <!-- myśli -->
-        <g class="think-dots">
-          <circle cx="150" cy="40" r="4" fill="#58a6ff"/><circle cx="164" cy="30" r="5" fill="#58a6ff"/><circle cx="180" cy="20" r="6" fill="#58a6ff"/>
-        </g>
-
-        <!-- TUŁÓW + RĘCE (oddycha) -->
-        <g id="chest">
-          <!-- ręce -->
-          <g class="arm" id="armL"><path d="M66 150 Q40 170 44 250 Q46 290 60 300 L78 296 Q66 240 80 180 Z" fill="url(#shirt)"/>
-            <ellipse cx="62" cy="302" rx="12" ry="10" fill="url(#skin)"/></g>
-          <g class="arm" id="armR"><path d="M154 150 Q180 170 176 250 Q174 290 160 300 L142 296 Q154 240 140 180 Z" fill="url(#shirt)"/>
-            <ellipse cx="158" cy="302" rx="12" ry="10" fill="url(#skin)"/></g>
-          <!-- korpus -->
-          <path d="M70 150 Q110 136 150 150 Q166 210 160 360 L60 360 Q54 210 70 150 Z" fill="url(#shirt)"/>
-          <!-- kołnierz / szyja -->
-          <path d="M98 140 h24 v16 q-12 8 -24 0 Z" fill="url(#skin)"/>
-          <path d="M96 150 Q110 162 124 150 L130 168 H90 Z" fill="#20334b"/>
-        </g>
-
-        <!-- GŁOWA (skinięcie przy odpowiedzi) -->
-        <g id="headGrp">
-          <path d="M70 92 Q68 44 110 42 Q152 44 150 92 Q150 112 138 118 L82 118 Q70 112 70 92 Z" fill="url(#hair)"/>
-          <ellipse cx="110" cy="86" rx="40" ry="44" fill="url(#skin)"/>
-          <path d="M72 80 Q74 46 110 44 Q146 46 148 80 Q132 60 110 60 Q88 60 72 80 Z" fill="url(#hair)"/>
-          <!-- oczy -->
-          <g id="eyeL"><ellipse cx="95" cy="88" rx="9" ry="10" fill="#fbfcff"/>
-            <circle id="pupilL" cx="95" cy="88" r="5" fill="#2b3550"/>
-            <rect class="lid" x="85" y="77" width="20" height="22" rx="10" fill="url(#skin)"/></g>
-          <g id="eyeR"><ellipse cx="125" cy="88" rx="9" ry="10" fill="#fbfcff"/>
-            <circle id="pupilR" cx="125" cy="88" r="5" fill="#2b3550"/>
-            <rect class="lid" x="115" y="77" width="20" height="22" rx="10" fill="url(#skin)"/></g>
-          <!-- brwi -->
-          <rect x="86" y="73" width="16" height="3" rx="1.5" fill="#2a3650"/>
-          <rect x="118" y="73" width="16" height="3" rx="1.5" fill="#2a3650"/>
-          <!-- usta -->
-          <path id="mouth" d="M100 106 Q110 114 120 106" stroke="#9c6b5a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-          <!-- rumieńce -->
-          <ellipse cx="86" cy="100" rx="5" ry="3" fill="#e7a98f" opacity=".5"/>
-          <ellipse cx="134" cy="100" rx="5" ry="3" fill="#e7a98f" opacity=".5"/>
-        </g>
-      </svg>
+    <div class="avatar" data-avatar data-state="idle" aria-hidden="true">
+      <div class="breathe">
+        <div class="art" data-art>
+          <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40 400 C40 300 95 262 150 262 C205 262 260 300 260 400 Z" fill="var(--slate)"/>
+            <path d="M150 262 C120 262 96 280 86 312 L150 330 L214 312 C204 280 180 262 150 262 Z" fill="var(--slate-2)"/>
+            <rect x="147" y="300" width="6" height="100" rx="3" fill="#39424f"/>
+            <path d="M132 268 L150 300 L168 268 C162 264 156 262 150 262 C144 262 138 264 132 268 Z" fill="#171c24"/>
+            <rect x="132" y="226" width="36" height="46" rx="16" fill="var(--skin-2)"/>
+            <ellipse cx="150" cy="156" rx="72" ry="80" fill="var(--skin)"/>
+            <path d="M150 236 C120 236 96 212 90 178 C110 210 150 214 150 214 Z" fill="var(--skin-2)" opacity=".5"/>
+            <circle cx="80" cy="162" r="12" fill="var(--skin-2)"/><circle cx="220" cy="162" r="12" fill="var(--skin-2)"/>
+            <path d="M74 150 C72 96 108 70 150 70 C192 70 228 96 226 150 C226 120 200 104 180 112 C166 92 134 92 120 112 C100 104 74 120 74 150 Z" fill="var(--hair)"/>
+            <path d="M150 70 C108 70 72 96 74 150 C86 128 104 120 104 120 C104 120 112 96 150 96 Z" fill="var(--hair-2)"/>
+            <path d="M150 96 C130 96 116 108 110 126 C130 112 150 116 170 112 C186 110 198 120 200 132 C202 108 182 96 150 96 Z" fill="var(--hair-2)" opacity=".85"/>
+            <rect x="96" y="132" width="40" height="7" rx="3.5" fill="#6b4f3a"/>
+            <rect x="164" y="132" width="40" height="7" rx="3.5" fill="#6b4f3a"/>
+            <ellipse cx="112" cy="150" rx="22" ry="14" fill="#cdd6df" opacity=".35"/>
+            <ellipse cx="188" cy="150" rx="22" ry="14" fill="#cdd6df" opacity=".35"/>
+            <path d="M150 158 L144 184 C148 188 152 188 156 184 Z" fill="var(--skin-2)" opacity=".7"/>
+            <path d="M128 200 Q150 214 172 200" fill="none" stroke="#9c6b53" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="104" cy="186" r="10" fill="#e8a98f" opacity=".35"/><circle cx="196" cy="186" r="10" fill="#e8a98f" opacity=".35"/>
+          </svg>
+        </div>
+      </div>
+      <div class="eye l"><div class="pupil" data-pupil></div><div class="lid"></div></div>
+      <div class="eye r"><div class="pupil" data-pupil></div><div class="lid"></div></div>
+      <div class="think-dots"><span></span><span></span><span></span></div>
     </div>
   </aside>
 
-  <!-- ============ CZAT (2/3) ============ -->
+  <!-- ===== CZAT (2/3) ===== -->
   <section class="chat-col">
-    <h1>Wiktor Makowski</h1>
+    <h1>Wiktor <span>Makowski</span></h1>
     <div class="sub">AI · Automation · DevOps — porozmawiaj z moim asystentem</div>
     <div id="chat">
       <div class="msg bot">Cześć! Jestem asystentem AI Wiktora. Zapytaj o jego projekty, umiejętności, doświadczenie albo kontakt. 👋</div>
@@ -163,24 +154,46 @@
 <script>
   const API_BASE = "http://localhost:8000";   // adres backendu mojeai
 
-  // ===== AWATAR: oczy za kursorem + mruganie =====
-  const avatar=document.getElementById('avatar');
-  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const svg=avatar.querySelector('svg');
-  const pupils=[{el:document.getElementById('pupilL'),cx:95,cy:88},{el:document.getElementById('pupilR'),cx:125,cy:88}];
-  const MAXR=3;
-  window.addEventListener('mousemove',(e)=>{
-    const r=svg.getBoundingClientRect();
-    const x=(e.clientX-r.left)/r.width*220, y=(e.clientY-r.top)/r.height*360;
-    for(const pu of pupils){
-      const dx=x-pu.cx, dy=y-pu.cy, a=Math.atan2(dy,dx), d=Math.min(MAXR, Math.hypot(dx,dy)/10);
-      pu.el.setAttribute('transform',`translate(${Math.cos(a)*d},${Math.sin(a)*d})`);
+  // ===== AWATAR: oczy + parallax + mruganie (z prototypu) =====
+  (() => {
+    const avatar=document.querySelector('[data-avatar]');
+    const art=document.querySelector('[data-art]');
+    const pupils=[...document.querySelectorAll('[data-pupil]')];
+    const eyes=[...document.querySelectorAll('.eye')];
+    const reduced=window.matchMedia('(prefers-reduced-motion:reduce)');
+    const px=v=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue(v));
+    const REACH=px('--pupil-reach'), PARALLAX=px('--parallax');
+    let centers=[], boxCenter={x:0,y:0}, paused=reduced.matches;
+
+    function measure(){
+      centers=eyes.map(e=>{const r=e.getBoundingClientRect(); return {x:r.left+r.width/2,y:r.top+r.height/2};});
+      const b=avatar.getBoundingClientRect(); boxCenter={x:b.left+b.width/2,y:b.top+b.height/2};
     }
-  });
-  function blink(){ avatar.classList.add('blink'); setTimeout(()=>avatar.classList.remove('blink'),110);
-    setTimeout(blink, 2500+Math.random()*3500); }
-  if(!reduce) setTimeout(blink,1200);
-  const setState=s=>avatar.dataset.state=s;
+    measure(); addEventListener('resize',measure); addEventListener('scroll',measure,{passive:true});
+
+    addEventListener('mousemove',e=>{
+      if(paused) return;
+      pupils.forEach((p,i)=>{const c=centers[i]; if(!c)return;
+        const dx=e.clientX-c.x, dy=e.clientY-c.y, ang=Math.atan2(dy,dx), dist=Math.min(REACH,Math.hypot(dx,dy)/14);
+        p.style.transform=`translate(${Math.cos(ang)*dist}px,${Math.sin(ang)*dist}px)`;});
+      const nx=Math.max(-1,Math.min(1,(e.clientX-boxCenter.x)/400)), ny=Math.max(-1,Math.min(1,(e.clientY-boxCenter.y)/400));
+      art.style.transform=`translate(${nx*PARALLAX}px,${ny*PARALLAX*0.6}px) rotate(${nx*1.2}deg)`;
+    });
+    addEventListener('mouseleave',()=>{pupils.forEach(p=>p.style.transform='translate(0,0)'); art.style.transform='translate(0,0)';});
+
+    let blinkTimer;
+    function blink(){avatar.classList.add('blink'); setTimeout(()=>avatar.classList.remove('blink'),120);
+      if(Math.random()<0.18) setTimeout(blink,260);}
+    function scheduleBlink(){clearTimeout(blinkTimer); if(paused)return;
+      blinkTimer=setTimeout(()=>{blink();scheduleBlink();},2800+Math.random()*3200);}
+    scheduleBlink();
+
+    // udostepniamy sterowanie stanem dla czatu
+    window.avatarState=(s)=>{
+      avatar.dataset.state = (s==='thinking')?'thinking':'idle';
+      if(s==='speaking'){avatar.classList.add('speaking'); setTimeout(()=>avatar.classList.remove('speaking'),620);}
+    };
+  })();
 
   // ===== CZAT =====
   const chat=document.getElementById('chat'), form=document.getElementById('form'),
@@ -192,15 +205,26 @@
   form.addEventListener('submit',async(e)=>{
     e.preventDefault(); const text=input.value.trim(); if(!text)return;
     add(text,'me'); input.value=''; input.style.height='auto'; send.disabled=true;
-    const typing=add('pisze…','bot typing'); setState('thinking');
+    const typing=add('pisze…','bot typing'); window.avatarState('thinking');
     try{
       const r=await fetch(API_BASE+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({message:text,model:'qwen'})});
-      const data=await r.json(); typing.remove(); add(data.reply,'bot');
-      setState('speaking'); setTimeout(()=>setState('idle'),800);
-    }catch(err){ typing.remove(); add('[nie mogę połączyć się z asystentem — sprawdź, czy backend mojeai działa]','bot'); setState('idle'); }
+      const data=await r.json(); typing.remove(); add(data.reply,'bot'); window.avatarState('speaking');
+    }catch(err){ typing.remove(); add('[nie mogę połączyć się z asystentem — sprawdź, czy backend mojeai działa]','bot'); window.avatarState('idle'); }
     finally{ send.disabled=false; input.focus(); }
   });
 </script>
+
+<!--
+================================================================================
+ PODMIANA PLACEHOLDERA NA WYGENEROWANY PNG
+ 1) Wygeneruj postać (pionowo, na wprost, głowa->pas, przezroczyste tło, oczy neutralne).
+ 2) Połóż avatar.png obok index.html (proporcja 3:4), w <div class="art"> zamień całe
+    <svg>...</svg> na:  <img src="avatar.png" alt="Awatar">
+ 3) Dostrój w :root pozycje oczu, aż białka trafią w oczy postaci:
+    --eyeL-x/--eyeL-y (oko po lewej), --eyeR-x/--eyeR-y (po prawej), --eye-w/--eye-h/--pupil
+ 4) Powieka .lid ma kolor skóry placeholdera (--skin) — dopasuj do skóry postaci.
+================================================================================
+-->
 </body>
 </html>
