@@ -1,0 +1,4 @@
+# zalezne od srodowiska
+.env
+node_modules/
+.DS_Store
