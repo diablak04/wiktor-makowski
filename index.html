@@ -8,60 +8,45 @@
 <style>
   :root{
     --accent:#58a6ff; --accent2:#1f6feb;
-    --slate:#2b3442; --slate-2:#222a36; --hair:#3f5d8a; --hair-2:#32496e;
-    --skin:#e9c9ad; --skin-2:#d7b093;
-    --bg-1:#0d1117; --bg-2:#161b22; --panel2:#1c222c;
+    --bg-1:#0a0d12; --bg-2:#141a22; --panel2:#1c222c;
     --text:#c9d1d9; --muted:#8b949e; --line:#30363d; --bot:#161b22;
-    --box-w:300px; --box-h:400px;
-    --eyeL-x:112px; --eyeL-y:150px; --eyeR-x:188px; --eyeR-y:150px;
-    --eye-w:40px; --eye-h:26px; --pupil:17px; --pupil-reach:7px; --parallax:9px;
+    --tilt:9deg;
   }
   *{box-sizing:border-box}
   html,body{height:100%}
   body{margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--text);
-    background:linear-gradient(160deg,var(--bg-2),var(--bg-1)); height:100vh; overflow:hidden;}
+    background:radial-gradient(1100px 600px at 25% -10%, #1b2638 0%, transparent 60%),
+      linear-gradient(160deg,var(--bg-2),var(--bg-1)); height:100vh; overflow:hidden;}
 
-  .layout{height:100vh; display:grid; grid-template-columns:34% 1fr}
+  .layout{height:100vh; display:grid; grid-template-columns:36% 1fr}
 
   /* ---------- KOLUMNA AWATARA (1/3) ---------- */
   .avatar-col{position:relative; border-right:1px solid var(--line); overflow:hidden;
-    display:flex; align-items:flex-end; justify-content:center;
-    background:radial-gradient(1000px 500px at 50% -10%, #1b2638 0%, transparent 60%);}
-  .avatar{position:relative; width:var(--box-w); height:var(--box-h); margin-bottom:6%;
-    filter:drop-shadow(0 24px 40px rgba(0,0,0,.45));}
-  .breathe{width:100%; height:100%; animation:breathe 4.6s ease-in-out infinite; transform-origin:50% 100%}
-  @keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.012)}}
-  .art{position:absolute; inset:0; transition:transform .25s ease-out}
-  .art svg,.art img{display:block; width:100%; height:100%}
+    display:flex; align-items:center; justify-content:center; padding:24px}
+  .avatar{position:relative; width:min(100%,400px); aspect-ratio:1/1; perspective:1000px;
+    animation:breathe 5s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .tilt{position:relative; width:100%; height:100%; border-radius:20px; overflow:hidden;
+    border:1px solid #2b3442; box-shadow:0 30px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(88,166,255,.08) inset;
+    transform-style:preserve-3d; transition:transform .22s ease-out}
+  .tilt img{display:block; width:100%; height:100%; object-fit:cover; object-position:50% 26%}
+  .glow{position:absolute; inset:0; pointer-events:none; mix-blend-mode:soft-light;
+    background:radial-gradient(180px 180px at var(--mx,50%) var(--my,30%), rgba(120,180,255,.55), transparent 70%); opacity:.9}
+  .tilt::after{content:""; position:absolute; inset:0; border-radius:20px; pointer-events:none;
+    box-shadow:inset 0 0 0 2px rgba(88,166,255,.18)}
 
-  /* oczy — nakładka nad grafiką */
-  .eye{position:absolute; width:var(--eye-w); height:var(--eye-h);
-    margin-left:calc(var(--eye-w)/-2); margin-top:calc(var(--eye-h)/-2);
-    background:radial-gradient(ellipse at 50% 40%, #fff 0%, #eef2f6 70%, #dbe2ea 100%);
-    border-radius:50%; overflow:hidden;
-    box-shadow:inset 0 2px 4px rgba(60,80,110,.35), inset 0 -1px 2px rgba(0,0,0,.08);}
-  .eye.l{left:var(--eyeL-x); top:var(--eyeL-y)}
-  .eye.r{left:var(--eyeR-x); top:var(--eyeR-y)}
-  .pupil{position:absolute; left:50%; top:50%; width:var(--pupil); height:var(--pupil);
-    margin-left:calc(var(--pupil)/-2); margin-top:calc(var(--pupil)/-2); border-radius:50%;
-    background:radial-gradient(circle at 36% 32%, #fff 0 10%, transparent 11%),
-      radial-gradient(circle at 50% 50%, #1b2430 0 34%, var(--accent) 35% 72%, #2e4a74 73% 100%);
-    transition:transform .08s linear;}
-  .lid{position:absolute; left:-10%; top:0; width:120%; height:120%;
-    background:linear-gradient(var(--skin),var(--skin-2)); transform:translateY(-102%); border-radius:0 0 50% 50%;}
-  .avatar.blink .lid{transform:translateY(0); transition:transform .09s ease-in}
-
-  /* stan: myśli — kropki nad głową */
-  .think-dots{position:absolute; top:46px; right:30px; display:flex; gap:7px; opacity:0; transition:opacity .2s}
-  .think-dots span{width:9px; height:9px; border-radius:50%; background:var(--accent)}
+  /* stan: myśli — kropki w rogu karty */
+  .think-dots{position:absolute; top:14px; left:14px; display:flex; gap:7px; opacity:0; transition:opacity .2s; z-index:3}
+  .think-dots span{width:9px; height:9px; border-radius:50%; background:var(--accent); box-shadow:0 0 8px rgba(88,166,255,.7)}
   .avatar[data-state="thinking"] .think-dots{opacity:1}
   .avatar[data-state="thinking"] .think-dots span{animation:thinkpulse 1.2s ease-in-out infinite}
   .think-dots span:nth-child(2){animation-delay:.2s}
   .think-dots span:nth-child(3){animation-delay:.4s}
   @keyframes thinkpulse{0%,100%{opacity:.25; transform:translateY(0)}50%{opacity:1; transform:translateY(-3px)}}
-  /* stan: odpowiada — skinięcie */
-  .avatar.speaking{animation:nod .6s ease}
-  @keyframes nod{0%,100%{transform:translateY(0)}40%{transform:translateY(5px)}}
+  /* stan: odpowiada — puls akcentu na karcie */
+  .avatar.speaking .tilt{animation:spk .6s ease}
+  @keyframes spk{0%,100%{box-shadow:0 30px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(88,166,255,.08) inset}
+    40%{box-shadow:0 30px 60px rgba(0,0,0,.5), 0 0 0 3px rgba(88,166,255,.5) inset}}
 
   /* ---------- KOLUMNA CZATU (2/3) ---------- */
   .chat-col{display:flex; flex-direction:column; min-width:0; padding:18px 18px 12px}
@@ -87,47 +72,24 @@
   @media (max-width:720px){
     body{overflow:auto}
     .layout{grid-template-columns:1fr; height:auto; min-height:100vh}
-    .avatar-col{height:40vh; border-right:none; border-bottom:1px solid var(--line)}
-    .avatar{transform:scale(.8)}
+    .avatar-col{height:auto; border-right:none; border-bottom:1px solid var(--line); padding:18px}
+    .avatar{width:min(100%,300px)}
   }
   @media (prefers-reduced-motion:reduce){
-    .breathe{animation:none}.pupil{transition:none}.avatar.speaking{animation:none}
-    .think-dots span{animation:none}
+    .avatar{animation:none}.tilt{transition:none}.avatar.speaking .tilt{animation:none}.think-dots span{animation:none}
   }
 </style>
 </head>
 <body>
 <div class="layout">
 
-  <!-- ===== AWATAR (1/3) — placeholder; podmien na PNG wg instrukcji na dole ===== -->
+  <!-- ===== AWATAR (1/3) — Twoja grafika, żywa (parallax 3D + światło + oddech) ===== -->
   <aside class="avatar-col">
-    <div class="avatar" data-avatar data-state="idle" aria-hidden="true">
-      <div class="breathe">
-        <div class="art" data-art>
-          <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
-            <path d="M40 400 C40 300 95 262 150 262 C205 262 260 300 260 400 Z" fill="var(--slate)"/>
-            <path d="M150 262 C120 262 96 280 86 312 L150 330 L214 312 C204 280 180 262 150 262 Z" fill="var(--slate-2)"/>
-            <rect x="147" y="300" width="6" height="100" rx="3" fill="#39424f"/>
-            <path d="M132 268 L150 300 L168 268 C162 264 156 262 150 262 C144 262 138 264 132 268 Z" fill="#171c24"/>
-            <rect x="132" y="226" width="36" height="46" rx="16" fill="var(--skin-2)"/>
-            <ellipse cx="150" cy="156" rx="72" ry="80" fill="var(--skin)"/>
-            <path d="M150 236 C120 236 96 212 90 178 C110 210 150 214 150 214 Z" fill="var(--skin-2)" opacity=".5"/>
-            <circle cx="80" cy="162" r="12" fill="var(--skin-2)"/><circle cx="220" cy="162" r="12" fill="var(--skin-2)"/>
-            <path d="M74 150 C72 96 108 70 150 70 C192 70 228 96 226 150 C226 120 200 104 180 112 C166 92 134 92 120 112 C100 104 74 120 74 150 Z" fill="var(--hair)"/>
-            <path d="M150 70 C108 70 72 96 74 150 C86 128 104 120 104 120 C104 120 112 96 150 96 Z" fill="var(--hair-2)"/>
-            <path d="M150 96 C130 96 116 108 110 126 C130 112 150 116 170 112 C186 110 198 120 200 132 C202 108 182 96 150 96 Z" fill="var(--hair-2)" opacity=".85"/>
-            <rect x="96" y="132" width="40" height="7" rx="3.5" fill="#6b4f3a"/>
-            <rect x="164" y="132" width="40" height="7" rx="3.5" fill="#6b4f3a"/>
-            <ellipse cx="112" cy="150" rx="22" ry="14" fill="#cdd6df" opacity=".35"/>
-            <ellipse cx="188" cy="150" rx="22" ry="14" fill="#cdd6df" opacity=".35"/>
-            <path d="M150 158 L144 184 C148 188 152 188 156 184 Z" fill="var(--skin-2)" opacity=".7"/>
-            <path d="M128 200 Q150 214 172 200" fill="none" stroke="#9c6b53" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="104" cy="186" r="10" fill="#e8a98f" opacity=".35"/><circle cx="196" cy="186" r="10" fill="#e8a98f" opacity=".35"/>
-          </svg>
-        </div>
+    <div class="avatar" data-avatar data-state="idle">
+      <div class="tilt" data-tilt>
+        <img src="avatar.webp" alt="Wiktor Makowski — asystent AI" />
+        <div class="glow" data-glow></div>
       </div>
-      <div class="eye l"><div class="pupil" data-pupil></div><div class="lid"></div></div>
-      <div class="eye r"><div class="pupil" data-pupil></div><div class="lid"></div></div>
       <div class="think-dots"><span></span><span></span><span></span></div>
     </div>
   </aside>
@@ -154,43 +116,28 @@
 <script>
   const API_BASE = "http://localhost:8000";   // adres backendu mojeai
 
-  // ===== AWATAR: oczy + parallax + mruganie (z prototypu) =====
+  // ===== AWATAR: parallax 3D + światło za kursorem + stany =====
   (() => {
     const avatar=document.querySelector('[data-avatar]');
-    const art=document.querySelector('[data-art]');
-    const pupils=[...document.querySelectorAll('[data-pupil]')];
-    const eyes=[...document.querySelectorAll('.eye')];
+    const tilt=document.querySelector('[data-tilt]');
+    const glow=document.querySelector('[data-glow]');
     const reduced=window.matchMedia('(prefers-reduced-motion:reduce)');
-    const px=v=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue(v));
-    const REACH=px('--pupil-reach'), PARALLAX=px('--parallax');
-    let centers=[], boxCenter={x:0,y:0}, paused=reduced.matches;
-
-    function measure(){
-      centers=eyes.map(e=>{const r=e.getBoundingClientRect(); return {x:r.left+r.width/2,y:r.top+r.height/2};});
-      const b=avatar.getBoundingClientRect(); boxCenter={x:b.left+b.width/2,y:b.top+b.height/2};
-    }
+    const TILT=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tilt'));
+    let box={x:0,y:0,w:1,h:1}, paused=reduced.matches;
+    function measure(){const b=avatar.getBoundingClientRect(); box={x:b.left,y:b.top,w:b.width,h:b.height};}
     measure(); addEventListener('resize',measure); addEventListener('scroll',measure,{passive:true});
-
     addEventListener('mousemove',e=>{
+      const lx=(e.clientX-box.x)/box.w, ly=(e.clientY-box.y)/box.h;
+      glow.style.setProperty('--mx',(lx*100).toFixed(1)+'%');
+      glow.style.setProperty('--my',(ly*100).toFixed(1)+'%');
       if(paused) return;
-      pupils.forEach((p,i)=>{const c=centers[i]; if(!c)return;
-        const dx=e.clientX-c.x, dy=e.clientY-c.y, ang=Math.atan2(dy,dx), dist=Math.min(REACH,Math.hypot(dx,dy)/14);
-        p.style.transform=`translate(${Math.cos(ang)*dist}px,${Math.sin(ang)*dist}px)`;});
-      const nx=Math.max(-1,Math.min(1,(e.clientX-boxCenter.x)/400)), ny=Math.max(-1,Math.min(1,(e.clientY-boxCenter.y)/400));
-      art.style.transform=`translate(${nx*PARALLAX}px,${ny*PARALLAX*0.6}px) rotate(${nx*1.2}deg)`;
+      const nx=Math.max(-1,Math.min(1,(lx-0.5)*2)), ny=Math.max(-1,Math.min(1,(ly-0.5)*2));
+      tilt.style.transform=`rotateY(${nx*TILT}deg) rotateX(${-ny*TILT}deg) translateZ(0)`;
     });
-    addEventListener('mouseleave',()=>{pupils.forEach(p=>p.style.transform='translate(0,0)'); art.style.transform='translate(0,0)';});
-
-    let blinkTimer;
-    function blink(){avatar.classList.add('blink'); setTimeout(()=>avatar.classList.remove('blink'),120);
-      if(Math.random()<0.18) setTimeout(blink,260);}
-    function scheduleBlink(){clearTimeout(blinkTimer); if(paused)return;
-      blinkTimer=setTimeout(()=>{blink();scheduleBlink();},2800+Math.random()*3200);}
-    scheduleBlink();
-
-    // udostepniamy sterowanie stanem dla czatu
+    addEventListener('mouseleave',()=>{ tilt.style.transform='rotateY(0) rotateX(0)'; });
+    // sterowanie stanem z czatu
     window.avatarState=(s)=>{
-      avatar.dataset.state = (s==='thinking')?'thinking':'idle';
+      avatar.dataset.state=(s==='thinking')?'thinking':'idle';
       if(s==='speaking'){avatar.classList.add('speaking'); setTimeout(()=>avatar.classList.remove('speaking'),620);}
     };
   })();
@@ -216,15 +163,9 @@
 </script>
 
 <!--
-================================================================================
- PODMIANA PLACEHOLDERA NA WYGENEROWANY PNG
- 1) Wygeneruj postać (pionowo, na wprost, głowa->pas, przezroczyste tło, oczy neutralne).
- 2) Połóż avatar.png obok index.html (proporcja 3:4), w <div class="art"> zamień całe
-    <svg>...</svg> na:  <img src="avatar.png" alt="Awatar">
- 3) Dostrój w :root pozycje oczu, aż białka trafią w oczy postaci:
-    --eyeL-x/--eyeL-y (oko po lewej), --eyeR-x/--eyeR-y (po prawej), --eye-w/--eye-h/--pupil
- 4) Powieka .lid ma kolor skóry placeholdera (--skin) — dopasuj do skóry postaci.
-================================================================================
+ Grafika awatara: avatar.webp (obok pliku). Podmien plik, by zmienic postac.
+ Kadr (co widac z ilustracji): object-position w .tilt img (teraz 50% 26%).
+ Prawdziwe mruganie/sledzenie wzroku na tej ilustracji -> wytnij postac i rig w Live2D.
 -->
 </body>
 </html>
