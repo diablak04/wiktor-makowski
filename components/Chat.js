@@ -44,8 +44,8 @@ export default function Chat({ onState }) {
       const data = await r.json();
       setTyping(false);
       setMessages((m) => [...m, { role: "bot", text: data.reply }]);
-      onState?.("speaking");
-      setTimeout(() => onState?.("idle"), 700);
+      onState?.("speaking");               // -> awatar: stukanie w klawiaturę
+      setTimeout(() => onState?.("idle"), 1200);
     } catch (err) {
       setTyping(false);
       setMessages((m) => [
