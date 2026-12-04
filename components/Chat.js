@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "http://localhost:8000";
+// "" (puste) = same-origin przez reverse-proxy (produkcja). Nieustawione = localhost (dev).
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "http://localhost:8000";
 
 export default function Chat({ onState }) {
   const [messages, setMessages] = useState([
