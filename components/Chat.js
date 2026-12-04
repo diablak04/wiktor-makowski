@@ -29,11 +29,17 @@ export default function Chat({ onState }) {
     setBusy(true);
     setTyping(true);
     onState?.("thinking");
+    // historia rozmowy: mapujemy nasze role na format modelu i dokładamy nowe pytanie
+    const history = messages.map((m) => ({
+      role: m.role === "me" ? "user" : "assistant",
+      content: m.text,
+    }));
+    history.push({ role: "user", content: text });
     try {
       const r = await fetch(API_BASE + "/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text, model: "qwen" }),
+        body: JSON.stringify({ messages: history, model: "qwen" }),
       });
       const data = await r.json();
       setTyping(false);
