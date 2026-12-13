@@ -53,6 +53,8 @@ body{
 .msg.bot{background:var(--bot); border:1px solid var(--line); align-self:flex-start; border-bottom-left-radius:5px}
 .msg.me{background:var(--accent2); color:#fff; align-self:flex-end; border-bottom-right-radius:5px}
 .msg.typing{color:var(--muted); font-style:italic}
+.msg.wiktor{background:#238636; color:#fff; align-self:flex-end; border-bottom-right-radius:5px}
+.msg .who{display:block; font-size:11px; opacity:.85; margin-bottom:2px; font-weight:600}
 form{display:flex; gap:8px; padding-top:12px; border-top:1px solid var(--line)}
 #input{flex:1; resize:none; background:var(--panel2); color:var(--text); border:1px solid var(--line);
   border-radius:12px; padding:12px 14px; font-size:15px; font-family:inherit; outline:none; max-height:120px}
